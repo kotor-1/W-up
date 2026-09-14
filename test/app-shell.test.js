@@ -75,9 +75,14 @@ test("モード画面は進捗UIを持たず、開始先は常に各モードの
 });
 
 test("トップ画面は両モードを順番に行う案内になっている", async () => {
-  const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
-  assert.match(app, /今日のウォームアップを、<br>始めよう。/);
+  const [app, css] = await Promise.all([
+    readFile(new URL("../src/app.js", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8"),
+  ]);
+  assert.match(app, /class="landing-title"><span>今日のウォームアップを、<\/span><br>始めよう。/);
   assert.match(app, /順番にどちらも行います/);
   assert.match(app, /STEP \${mode\.step}/);
   assert.doesNotMatch(app, /今日の準備を、<br>選ぼう。/);
+  assert.match(css, /\.landing-title span\s*\{\s*white-space:\s*nowrap/);
+  assert.match(css, /\.landing-title\s*\{[^}]*clamp\(1\.35rem, 7vw, 3\.7rem\)/s);
 });

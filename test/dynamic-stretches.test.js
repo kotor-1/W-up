@@ -35,7 +35,7 @@ test("コーチ確認済みの指導内容と処方を保持する", () => {
   assert.equal(formatPrescription(getDynamicStretchBySequence(1)), "左右10回ずつ（合計20回）");
   assert.equal(formatPrescription(getDynamicStretchBySequence(2)), "20回進んだら終了");
   assert.equal(formatPrescription(getDynamicStretchBySequence(3)), "10回");
-  assert.equal(formatPrescription(getDynamicStretchBySequence(4)), "3歩ごと・左右10回ずつ");
+  assert.equal(formatPrescription(getDynamicStretchBySequence(4)), "3歩ごと・左右5回ずつ");
   assert.equal(formatPrescription(getDynamicStretchBySequence(5)), "20回");
   assert.equal(formatPrescription(getDynamicStretchBySequence(6)), "20回");
   assert.equal(formatPrescription(getDynamicStretchBySequence(7)), "20回");

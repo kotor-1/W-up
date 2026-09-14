@@ -50,7 +50,7 @@ function renderLanding() {
   main.innerHTML = `
     <section class="home mode-landing">
       <p class="eyebrow">TODAY'S WARM-UP</p>
-      <h1>今日のウォームアップを、<br>始めよう。</h1>
+      <h1 class="landing-title"><span>今日のウォームアップを、</span><br>始めよう。</h1>
       <p class="lead">コンディショニングとダイナミックストレッチを、順番にどちらも行います。</p>
       <div class="mode-list">${modes.map(modeCard).join("")}</div>
     </section>`;

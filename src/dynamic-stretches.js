@@ -60,7 +60,7 @@ export const dynamicStretches = Object.freeze([
   makeDynamicStretch({
     number: 4,
     name: "ランジツイスト",
-    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ", display: "3歩ごと・左右10回ずつ" },
+    prescription: { type: "REPS", value: 5, unit: "回", sides: "左右5回ずつ", display: "3歩ごと・左右5回ずつ" },
     focus: "横へ倒しながら後ろへねじり、全身で大きく動く",
     instruction: "3歩進んだら、前へ出した脚側へ身体をねじる。ただ回るだけではなく、身体を横へ倒しながら後方へねじる。腕を空へ伸ばし、目線も手と一緒に動かす。",
     points: ["3歩進んだらランジ", "足を出した側へねじる", "横へ倒しながら後ろへねじる", "手を空へ向かって伸ばす", "目線も手の方向へ向ける", "全身をねじる", "接地した足のつま先を真っすぐ向ける"],
