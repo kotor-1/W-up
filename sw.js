@@ -1,4 +1,4 @@
-const CACHE_NAME = "w-up-v5";
+const CACHE_NAME = "w-up-v6";
 const APP_SHELL = [
   "./",
   "./index.html",

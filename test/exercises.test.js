@@ -43,16 +43,19 @@ test("確定した回数・時間を表示する", () => {
   assert.equal(formatPrescription(getExerciseBySequence(4)), "左右20回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(5)), "左右20回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(6)), "前30回＋後ろ30回");
-  assert.equal(formatPrescription(getExerciseBySequence(8)), "左右20回ずつ");
+  assert.equal(formatPrescription(getExerciseBySequence(8)), "左右10回ずつ");
+  assert.equal(formatPrescription(getExerciseBySequence(9)), "左右10回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(10)), "左右10回ずつ（合計20回）");
   assert.equal(formatPrescription(getExerciseBySequence(11)), "左右10回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(12)), "左右10回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(13)), "左右20回ずつ");
   assert.equal(formatPrescription(getExerciseBySequence(14)), "10回");
   assert.equal(formatPrescription(getExerciseBySequence(15)), "10回");
-  assert.equal(formatPrescription(getExerciseBySequence(16)), "5秒・左右10回ずつ");
+  assert.equal(formatPrescription(getExerciseBySequence(16)), "5秒・左右5回ずつ");
   assert.equal(getExerciseBySequence(16).prescription.holdSeconds, 5);
+  assert.equal(getExerciseBySequence(16).prescription.value, 5);
   assert.match(getExerciseBySequence(16).instruction, /5秒かけて力を入れ/);
+  assert.match(getExerciseBySequence(16).instruction, /左右5回ずつ行う/);
 });
 
 test("全種目に練習中の必須表示データがある", () => {
