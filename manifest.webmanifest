@@ -1,0 +1,18 @@
+{
+  "name": "W-up Conditioning",
+  "short_name": "W-up",
+  "description": "中高生向けウォーミングアップ。コンディショニング16種目とダイナミックストレッチ12種目",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#f5f5ef",
+  "theme_color": "#f5f5ef",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

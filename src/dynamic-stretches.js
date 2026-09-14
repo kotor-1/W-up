@@ -1,0 +1,146 @@
+export const DYNAMIC_STRETCH_VIDEO_ID_BY_NUMBER = Object.freeze({
+  1: "jnKKkMxFWt0",
+  2: "eQzOu8w-tas",
+  3: "SPcfCozC1-g",
+  4: "tWlIjucmLjs",
+  5: "fom8x3P6Xz8",
+  6: "l5eo2oxoAWs",
+  7: "2FORiywtfdo",
+  8: "1P6-r8Ld4-4",
+  9: "37O4JTJ6VvI",
+  10: "LypACGhQds4",
+  11: "KfEYJb1n7iw",
+  12: "ieX6-JdephI",
+});
+
+const makeDynamicStretch = (exercise) => Object.freeze({
+  id: `dynamic-stretch-${String(exercise.number).padStart(2, "0")}`,
+  modeId: "dynamic-stretch",
+  sequence: exercise.number,
+  videoId: DYNAMIC_STRETCH_VIDEO_ID_BY_NUMBER[exercise.number],
+  category: null,
+  difficulty: null,
+  equipment: [],
+  sourceStatus: "COACH_APPROVED_FROM_VIDEO_REVIEW",
+  ...exercise,
+});
+
+/**
+ * 動画の音声と動作から作成し、コーチ確認済みとなったデータ。
+ * 動画番号は DYNAMIC_STRETCH_VIDEO_ID_BY_NUMBER から取得し、表示順と分離する。
+ */
+export const dynamicStretches = Object.freeze([
+  makeDynamicStretch({
+    number: 1,
+    name: "ヒップロックウォーク",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右交互に10回ずつ（合計20回）", display: "左右10回ずつ（合計20回）" },
+    focus: "上げた手に身体を引っ張ってもらうように、脇腹が伸びるまで真上へ伸ばす",
+    instruction: "片手と反対側の脚を上げながら歩く。脚を上げた瞬間、上側の手を空へ向かって強く伸ばす。反対側の横腹と軸足のお尻を使いながら、身体を上へ引き上げる。",
+    points: ["手を思い切り真上へ伸ばす", "腕に身体を引っ張ってもらう", "脇腹が伸びるところまで引き上げる", "軸足のお尻を使う", "上げた脚と反対側の手を使う"],
+    mistakes: ["手の伸びが小さい", "腕ではなく脚だけで身体を上げる", "身体が横へ倒れる", "軸足のお尻を使えない"],
+  }),
+  makeDynamicStretch({
+    number: 2,
+    name: "両手つき・膝伸ばし歩き",
+    prescription: { type: "REPS", value: 20, unit: "回", sides: null, display: "20回進んだら終了" },
+    focus: "膝と足幅を崩さず、手と足の距離を近づける",
+    instruction: "両手を地面につき、膝を伸ばしたまま手足で前へ進む。足を閉じた状態を保ち、なるべく手と足を近づけながら20回進む。",
+    points: ["両手を地面につく", "膝を伸ばしたまま歩く", "足を閉じたまま行う", "手と足をなるべく近づける", "20回進む"],
+    mistakes: ["膝が曲がる", "きつくなって足が広がる", "手と足の距離が離れる", "上半身だけで進む"],
+  }),
+  makeDynamicStretch({
+    number: 3,
+    name: "ハンドウォーク＋足寄せ",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: null },
+    focus: "膝を伸ばし、腕立て姿勢ではお尻を落とさない",
+    instruction: "立位から手を地面につき、最初に手だけを前へ歩かせる。腕立て伏せの姿勢まで進んだら、足だけを手の方向へ近づける。これを繰り返して前進する。",
+    points: ["手だけを前へ歩かせる", "次に足だけを近づける", "足を近づける時も膝を曲げない", "腿裏からお尻をしっかり伸ばす", "太ももの前の筋肉を使って歩く", "つま先でしっかり前へ進む", "手を前へ伸ばした時も腕立て姿勢を保つ"],
+    mistakes: ["足を近づける時に膝が曲がる", "手と足を同時に動かす", "腕立て姿勢でお尻が落ちる", "腿裏からお尻が伸びない", "つま先を使わず足を引きずる"],
+  }),
+  makeDynamicStretch({
+    number: 4,
+    name: "ランジツイスト",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ", display: "3歩ごと・左右10回ずつ" },
+    focus: "横へ倒しながら後ろへねじり、全身で大きく動く",
+    instruction: "3歩進んだら、前へ出した脚側へ身体をねじる。ただ回るだけではなく、身体を横へ倒しながら後方へねじる。腕を空へ伸ばし、目線も手と一緒に動かす。",
+    points: ["3歩進んだらランジ", "足を出した側へねじる", "横へ倒しながら後ろへねじる", "手を空へ向かって伸ばす", "目線も手の方向へ向ける", "全身をねじる", "接地した足のつま先を真っすぐ向ける"],
+    mistakes: ["身体を横へ倒さず、回るだけになる", "腕の伸びが小さい", "目線が動かない", "つま先が外へ向く", "腰だけが入りすぎる"],
+  }),
+  makeDynamicStretch({
+    number: 5,
+    name: "クロスランジ",
+    prescription: { type: "REPS", value: 20, unit: "回", sides: null },
+    focus: "胸とつま先は前、骨盤だけを横へ向ける",
+    instruction: "身体を斜めにしながらクロスするようにランジして前進する。胸とつま先は進行方向へ向けたまま、骨盤だけを横へ向けてねじりを作る。肘を開いて上半身を真っすぐ保つ。",
+    points: ["胸は進行方向へ向ける", "つま先も進行方向へ向ける", "骨盤だけを横へ向ける", "足首からねじれを作る", "つま先と膝を同じ向きにせず、つま先は前、膝は内側に入る状況を作る", "両肘を開いたまま行う", "身体を真っすぐ保つ"],
+    mistakes: ["つま先が膝と同じ方向へ向く", "つま先が進行方向から外れる", "胸まで横を向く", "骨盤のねじりがなくなる", "肘が閉じる", "上半身が傾く"],
+  }),
+  makeDynamicStretch({
+    number: 6,
+    name: "腕回し（前回し）",
+    prescription: { type: "REPS", value: 20, unit: "回", sides: null },
+    focus: "腕を耳の横へ通し、大きくリズムよく回す",
+    instruction: "軽くジョギングしながら、腕を前方向へ大きく回す。腕が耳の横を通るようにし、接地のリズムと腕回しを合わせながら進む。",
+    points: ["腕を耳の横へ通す", "腕を大きく回す", "リズムよくジョギングする", "接地時間を確保する", "腕が前へ来るのを待ちながら進む"],
+    mistakes: ["腕が耳から離れる", "腕の回転が小さい", "急いで回して接地と合わない", "肘が曲がりすぎる", "ジョギングのリズムが崩れる"],
+  }),
+  makeDynamicStretch({
+    number: 7,
+    name: "腕回し（後ろ回し）",
+    prescription: { type: "REPS", value: 20, unit: "回", sides: null },
+    focus: "ゆったり弾み、腕を大きくゆっくり後ろへ回す",
+    instruction: "軽く弾むようにジョギングしながら、腕を後ろ方向へ大きく回して進む。腕の回転が大きくても接地が合うよう、速さを抑えて行う。",
+    points: ["ゆったりしたリズム", "ポンポンと軽く弾む", "腕を大きく回す", "ゆっくり後ろへ回す", "腕回しと接地を合わせる"],
+    mistakes: ["回転を速くしすぎる", "腕回しと接地が合わない", "腕の回転が小さい", "身体が力む", "弾むリズムがなくなる"],
+  }),
+  makeDynamicStretch({
+    number: 8,
+    name: "股関節回し（前回し）",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ", display: "左右10回ずつ" },
+    focus: "膝を曲げ、骨盤ごと横から前へ大きく回す",
+    instruction: "歩きながら片脚を横へ上げ、膝を曲げた状態で横から前へ大きく回す。骨盤と股関節をしっかりねじりながら、左右交互に進む。",
+    points: ["横から前へ回す", "膝をしっかり曲げる", "股関節を大きく回す", "骨盤からねじる", "肩は少し動いてもよい", "左右交互に行う"],
+    mistakes: ["膝の曲がりが浅い", "股関節の回転が小さい", "骨盤が動かない", "脚先だけを回す", "横から上げず前だけで動かす"],
+  }),
+  makeDynamicStretch({
+    number: 9,
+    name: "股関節回し（後ろ回し）",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ", display: "左右10回ずつ" },
+    focus: "股関節を横から後ろへ大きく回す",
+    instruction: "歩きながら片脚を横へ上げ、膝を曲げた状態で横から後ろへ大きく回す。肩が少し動くことは気にせず、股関節の動きを大きくする。",
+    points: ["横から後ろへ回す", "膝を上げてから外へ開く", "股関節を大きく回す", "肩は少し動いてもよい", "左右交互に行う"],
+    mistakes: ["前方向へ回す", "回転が小さい", "脚先だけを動かす", "膝が上がらない", "身体を固めすぎる"],
+  }),
+  makeDynamicStretch({
+    number: 10,
+    name: "つま先タッチ",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ（合計20回）", display: "左右10回ずつ（合計20回）" },
+    focus: "膝を伸ばし切ってから、上半身を大きく前へ倒す",
+    instruction: "歩きながら片脚を前へ上げる。膝と股関節が同じ高さになる程度に上げたら膝を伸ばし切り、上半身を思い切り前へ倒して指先でつま先に触れる。左右交互に進む。",
+    points: ["脚を上げすぎない", "膝と股関節を同じ高さにする", "膝を伸ばし切る", "上半身を大きく前へ倒す", "指先でつま先に触れる", "左右交互に行う"],
+    mistakes: ["脚を高く上げすぎる", "膝が曲がったまま", "上半身の倒しが浅い", "手だけを伸ばす", "つま先まで指が届かない"],
+  }),
+  makeDynamicStretch({
+    number: 11,
+    name: "ヒップロックジャンプ",
+    prescription: { type: "REPS", value: 10, unit: "回", sides: "左右10回ずつ（合計20回）", display: "左右10回ずつ（合計20回）" },
+    focus: "跳び上がる瞬間、手に身体を引っ張ってもらう",
+    instruction: "①ヒップロックウォークをスキップ動作で行う。跳び上がった瞬間に片手を思い切り上へ伸ばし、腕に身体を引っ張ってもらうように上がる。反対側の脚を引き上げながら左右交互に進む。",
+    points: ["ヒップロックウォークのスキップ版", "跳び上がる瞬間に手を伸ばす", "腕に身体を引っ張ってもらう", "脇腹が伸びるまで手を上げる", "上げる手と脚は対角", "上げた脚側の骨盤を真っすぐ保つ"],
+    mistakes: ["腕の伸びが小さい", "脚の力だけで跳ぶ", "手に引っ張ってもらう感覚がない", "脇腹が伸びない", "上げた脚側の骨盤が持ち上がる", "身体が横へ傾く"],
+  }),
+  makeDynamicStretch({
+    number: 12,
+    name: "腕振りCMJ",
+    prescription: { type: "REPS", value: 5, unit: "回", sides: null },
+    focus: "腕を大きく後ろへ振って沈み、全身で真上へ跳ぶ",
+    instruction: "両腕を頭上へ伸ばして立つ。腕を後ろへ大きく振りながら股関節と膝を曲げて沈み、腕を一気に振り上げながら真上へジャンプする。両脚で着地して姿勢を整える。",
+    points: ["両腕を頭上へ伸ばして開始", "腕を後ろへ大きく振る", "腕を振る動きと沈み込みを合わせる", "切り返して腕を一気に振り上げる", "全身で真上へ跳ぶ", "両脚で着地する"],
+    mistakes: ["腕の振りが小さい", "腕振りと沈み込みのタイミングがずれる", "沈み込んだところで動きが止まる", "前後へ流れて跳ぶ", "着地で姿勢が崩れる"],
+    sourceStatus: "VIDEO_DERIVED",
+  }),
+]);
+
+export function getDynamicStretchBySequence(sequence) {
+  return dynamicStretches.find((exercise) => exercise.sequence === Number(sequence));
+}
