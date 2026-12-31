@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>動きながら整える146種目</title>
+<title>動きながら整える160種目</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="ウォーミングアップで使う、動きながら整える146種目。体勢・部位・学年でしぼって、動画をその場で見られます。">
+<meta name="description" content="ウォーミングアップで使う、動きながら整える160種目。体勢・部位・学年でしぼって、動画をその場で見られます。">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.instagram.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -36,13 +36,22 @@ header p{max-width:30em;color:#d9d9d9}
 .st.on button{background:#3a3a3a;color:#eee}.st.on button[aria-pressed=true]{background:var(--pk);color:#0b0b0b}
 @media(min-width:820px){header{padding-top:40px}header .w{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:20px 48px}header .t{padding-bottom:28px;display:grid;gap:14px}.st button{height:calc(92px + var(--i)*17px)}.st span{font-size:16px}}
 @media(max-width:819px){header .t{display:grid;gap:6px}}
+.md{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#2a2a2a;border-radius:10px;padding:4px;margin-top:8px;max-width:420px}
+.md button{border:0;border-radius:7px;background:none;color:#eee;font-weight:700;min-height:44px;font-size:16px}
+.md button[aria-pressed=true]{background:#fff;color:#0b0b0b}
+.ab{display:grid;gap:6px;padding-bottom:18px}
+.ab button{border:0;border-radius:10px;background:#2a2a2a;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:8px 14px;min-height:56px}
+.ab b{font-size:28px;font-weight:900;line-height:1}.ab strong{font-size:18px;font-weight:900;line-height:1.3}.ab span{font-size:14px;font-weight:700;color:#cfcfcf;text-align:right;line-height:1.35;word-break:auto-phrase}
+.ab button[aria-pressed=true]{background:var(--pk);color:#0b0b0b}.ab button[aria-pressed=true] span{color:#0b0b0b}
 </style>
 <header><div class="w">
 <div class="t">
-<h1><span>動きながら</span><span>整える146種目</span></h1>
-<p>低い姿勢から順に並んでいます。段を押すと、その体勢だけになります。</p>
+<h1><span>動きながら</span><span>整える160種目</span></h1>
+<p id="hp"></p>
+<div class="md" id="md" role="group" aria-label="見かた"><button data-m="f">30分の流れ</button><button data-m="d">種目をさがす</button></div>
 </div>
 <div class="st" id="st" role="group" aria-label="体勢でしぼる"></div>
+<div class="ab" id="ab" role="group" aria-label="流れをえらぶ"></div>
 </div></header>
 
 <style>
@@ -83,8 +92,41 @@ header p{max-width:30em;color:#d9d9d9}
 .lk button{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:40px;padding:4px 13px;font-size:14px;font-weight:700;color:var(--sub)}
 .lk button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 .no{padding:36px 0;color:var(--sub)}
+#fz{--p1:light-dark(#2b2b2b,#ececec);--t1:light-dark(#fff,#111);--p2:light-dark(#cfcfcf,#747474);--t2:light-dark(#111,#fff);--p3:#ff1493;--t3:#0b0b0b}
+.fo{padding:22px 0 6px;display:grid;gap:14px;max-width:760px}
+.fo h2{font-size:28px}.fo h2 small{display:block;font-size:16px;font-weight:700;color:var(--sub);margin-top:2px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button,.cb{border:1.5px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:4px 16px;font-weight:700;font-size:15px}
+.sw button[aria-pressed=true]{background:var(--pk);border-color:var(--pk);color:#0b0b0b}
+.pb{display:flex;gap:3px;border-radius:8px;overflow:hidden}
+.pb i{font-style:normal;font-weight:700;font-size:15px;padding:7px 6px;white-space:nowrap;text-align:center;line-height:1.3;min-width:max-content}
+.p1{background:var(--p1);color:var(--t1)}.p2{background:var(--p2);color:var(--t2)}.p3{background:var(--p3);color:var(--t3)}
+.fine{font-size:14px;color:var(--sub);line-height:1.55}
+.od{display:grid;gap:14px 40px;align-items:start;margin-top:14px}
+.od h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.od h3 span{font-weight:700;color:var(--sub);font-size:15px;white-space:nowrap}
+.od ol{list-style:none;margin:0;padding:0}
+.od a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;padding:6px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);line-height:1.4}
+.od a b{font-weight:900;color:var(--pkt);text-align:right}
+.od a em{font-style:normal;font-weight:700;margin-right:.6em}.od a i{font-style:normal;font-weight:500;color:var(--sub);font-size:15px;display:inline-block}
+@media(min-width:720px){.od{grid-template-columns:1fr 1fr}}
+.cp{margin-top:16px}
+.cp textarea{width:100%;height:160px;font:16px/1.5 sans-serif;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:#111;margin-top:8px}
+.fs{padding-top:18px}
+.fh{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;padding:6px 0}
+.fh h2{font-size:22px;line-height:1.25}.fh h2 small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.fh button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:700;color:var(--pkt)}
+.fs>p{color:var(--sub);margin-top:8px}
+.fs .it{scroll-margin-top:-16px}.fs h3 b{color:var(--pkt);margin-right:.35em}
+.it.nv{border-top:6px solid var(--ink);padding-top:6px}
+.ds{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;line-height:1.4}.ds b{font-size:17px}.ds span{color:var(--sub)}
+.ds i{font-style:normal;font-size:13px;font-weight:700;border-radius:5px;padding:2px 7px}
+.ds .p0{border:1.5px solid var(--line);color:var(--sub);padding:1px 6px}
+.al{font-size:15px;color:var(--sub)}
 </style>
 <main>
+<div id="fz" class="w" hidden></div>
+<div id="sd" hidden>
 <div class="w"><div class="ch" id="ch" role="group" aria-label="まとめてしぼる">
 <button data-o="A">まず試す8つ</button><button data-o="T">立ってできる</button><button data-o="P">★だけ</button>
 </div></div>
@@ -95,8 +137,9 @@ header p{max-width:30em;color:#d9d9d9}
 <label for="q" class="q">ことばで探す<input id="q" type="search" placeholder="例：四股、内もも" autocomplete="off"></label>
 </div></div>
 <div class="w">
-<div class="cnt" id="cnt" hidden><span><b id="n">146</b> 種目</span><button id="clr">しぼり込みを消す</button></div>
+<div class="cnt" id="cnt" hidden><span><b id="n">160</b> 種目</span><button id="clr">しぼり込みを消す</button></div>
 <div id="list"></div>
+</div>
 </div>
 </main>
 
@@ -114,10 +157,13 @@ header p{max-width:30em;color:#d9d9d9}
 <footer class="ft"><div class="w">
 <section><h2>流れで見られる動画</h2><ul class="fl" id="fl"></ul></section>
 <section><h2>やらせるときの目安</h2><div class="gd">
-<div><h3>1回に8種目くらい</h3><p>FIFAの若い選手向けの資料は、練習前なら8〜9種目を6〜10回ずつ、約10分としています。短くするなら6種目を5〜6回ずつです。</p><p class="sm"><a href="https://www.fifatrainingcentre.com/en/practice/training-perspectives/athleticism-for-young-players/athleticism-for-young-players-dynamic-mobility.php" target="_blank" rel="noopener">FIFA Training Centre（英語）</a></p></div>
+<div><h3>10分しかない日は、8種目くらい</h3><p>FIFAの若い選手向けの資料は、練習前なら8〜9種目を6〜10回ずつ、約10分としています。短くするなら6種目を5〜6回ずつです。</p><p class="sm"><a href="https://www.fifatrainingcentre.com/en/practice/training-perspectives/athleticism-for-young-players/athleticism-for-young-players-dynamic-mobility.php" target="_blank" rel="noopener">FIFA Training Centre（英語）</a></p></div>
+<div><h3>片足で立つ、止まる、弾むを入れる</h3><p>スイスなど4か国の子どものサッカーチーム（3,895人、平均10.8歳）を調べた研究では、いつものアップを「11+ Kids」という決まったアップに替えたチームのけがが、替えなかったチームより48%少なくなりました。</p><p class="sm"><a href="https://doi.org/10.1007/s40279-017-0834-8" target="_blank" rel="noopener">Rösslerほか 2018</a>（PubMedの抄録で確認）</p></div>
+<div><h3>止まって伸ばすのは、1つだけ</h3><p>これまでの研究をまとめた論文では、動くアップの中に短く入れるなら、そのあとの動きへの影響はごく小さいとされています。30分の流れでは、体が温まったあとに1種目、左右20秒ずつにしました。</p><p class="sm"><a href="https://doi.org/10.1007/s00421-020-04538-8" target="_blank" rel="noopener">Behmほか 2021</a>（PubMedの抄録で確認）</p></div>
+<div><h3>小学生と試合の日は、20分版</h3><p>カナダの11〜16歳に学校で試されたアップは、15分でした。大人の自転車選手では、長くてきついアップより、短くて軽いアップのあとのほうが、30秒の全力こぎの力が高く出ています。</p><p class="sm"><a href="https://doi.org/10.1136/bjsports-2019-101117" target="_blank" rel="noopener">Emeryほか 2020</a>、<a href="https://doi.org/10.1152/japplphysiol.00253.2011" target="_blank" rel="noopener">TomarasとMacIntosh 2011</a>（PubMedの抄録で確認）</p></div>
 <div><h3>床の種目だけで終わらない</h3><p>平均11.3歳の子ども60人で比べた研究では、止まって伸ばすアップより、動くアップのあとのほうが、垂直とびとシャトルランの結果がよくなりました。このときの「動く」は、中くらいから高い強さの運動です。整えたあとは、スキップ、ジャンプ、流しへつなげます。</p><p class="sm"><a href="https://doi.org/10.1519/R-15344.1" target="_blank" rel="noopener">Faigenbaumほか 2005</a>（PubMedの抄録で確認）</p></div>
 <div><h3>腰が痛い子は休ませる</h3><p>反る・ひねるが大きい種目に印をつけました。腰が痛い若い選手200人（平均14.1歳）を調べた研究では、レントゲンで分からなかった腰椎分離症が、MRIで97人に見つかっています。痛みが続く子は、整形外科に行くのが先です。</p><p class="sm"><a href="https://doi.org/10.1177/0363546512464946" target="_blank" rel="noopener">Kobayashiほか 2013</a>（PubMedの抄録で確認）</p></div>
-<p class="sm">学年の目安、やり方、声かけ、「まず試す8つ」は、動画を見てClaudeが付けた案です。現場で合わなければ変えてください。</p>
+<p class="sm">30分の流れ、学年の目安、やり方、声かけ、「まず試す8つ」は、動画を見てClaudeが付けた案です。現場で合わなければ変えてください。</p>
 <p class="sm">影山さん＝影山大造さん（スポーツ専門治療院・KMS西宮鍼灸整骨院）のInstagram。動画はすべて、YouTubeとInstagramの埋め込みです。元の持ち主が消すと見られなくなります。YouTubeは広告が出ることがあります。</p>
 </div></section>
 </div></footer>
@@ -134,7 +180,7 @@ header p{max-width:30em;color:#d9d9d9}
 <script src="play.js"></script>
 <script>
 {
-const G=[['寝て','寝て','背骨から動かします。冬の外では体が冷えるので短めに。'],['座って','座って','お尻と、股関節のひねり。'],['手をつく','手をついて','胸を開く、内ももを伸ばす、もも裏とふくらはぎを伸ばす。'],['ランジ','ひざ立ち・ランジ','股関節の前と後ろを、1つの動きで。'],['しゃがむ','しゃがむ・足を開く','足首、内もも、四股の動き。'],['立って','その場で立って','肩、背中、わき腹、股関節、足首の順。寒い日や、地面がぬれている日に。'],['歩いて','歩きながら','10〜20m進みながら。走る前の最後に。']];
+const G=[['寝て','寝て','背骨から動かします。冬の外では体が冷えるので短めに。'],['座って','座って','お尻と、股関節のひねり。'],['手をつく','手をついて','胸を開く、内ももを伸ばす、もも裏とふくらはぎを伸ばす。'],['ランジ','ひざ立ち・ランジ','股関節の前と後ろを、1つの動きで。'],['しゃがむ','しゃがむ・足を開く','足首、内もも、四股の動き。'],['立って','その場で立って','肩、背中、わき腹、股関節、足首、弾む・止まるの順。寒い日や、地面がぬれている日に。'],['歩いて','歩きながら','10〜20m進みながら。走る前の最後に。']];
 const PT={k:'股関節',z:'もも前・股関節の前',u:'もも裏',n:'内もも',s:'お尻',m:'胸・背中',a:'肩',w:'わき腹・体幹',f:'足首・ふくらはぎ'};
 const AG=['','小学生から','中学生から','高校生から'];
 // [番号, 体勢, 名前, 部位, 学年, 場所, やり方, 声かけ, 動画, 腰の印]　動画：[名前, y=YouTube / i=Instagram, 番号, はじめ秒, おわり秒, 縦長なら1]
@@ -190,6 +236,8 @@ const D=[
 ["d7",3,"片ひざ立ちで、足首を曲げる","f",1,"m","かかとをつけたまま、前のひざをつま先より先へ出して、戻す。","かかとは地面にくっつけて",[["80/20 Endurance（英語）","y","Hm_Iu72bJJg",0,10.6]]],
 ["d8",3,"片ひざ立ちで、内ももを伸ばす","nk",1,"m","片ひざ立ちで、立てた足を真横へ開く。そちらへ腰を寄せて、戻す。","横へスーッ",[["AMP Fitness（英語）","y","7kTFb-b4tms",4,25.5]]],
 ["d13",3,"足を交差して、腰を落とす","sk",2,"g","腕を前に伸ばす。片足を反対の足の後ろへ交差して引き、まっすぐ腰を落とす。","おへそは前、足だけ交差",[["JFA","y","GADzpRPbhX0",492,537]]],
+["k7",3,"5方向ランジ","ksz",1,"g","前、前に出てひねる、横、斜め後ろ、後ろ。5つの方向へ順に1歩ずつ踏み出して、真ん中へ戻る。左右とも。","真ん中から、5つの方向へ",[["前","y","GJo7_MiRLkU",29,52],["ひねる","y","GJo7_MiRLkU",55,80],["横","y","GJo7_MiRLkU",86,113],["斜め後ろ","y","GJo7_MiRLkU",118,148],["後ろ","y","GJo7_MiRLkU",153,178]],0,"Jay Johnson（英語）"],
+["k8",3,"後ろへ1歩、ひざを上げて立つ","zsk",1,"g","片足を後ろへ引いて腰を落とす。前の足で地面を押して立ち、後ろの足のひざを前へ引き上げて止まる。左右とも。","しずんで、スッと立って、ピタッ",[["Mark Cinelli（英語）","y","HgQUPblt7bE",2,23]]],
 ["d9",3,"ひざを伸ばしてひねる、曲げてひねる","uzm",2,"m","片ひざ立ちで、手を頭の後ろに。前のひざを伸ばしてひねり、曲げてひねる。","伸ばしてくるっ、曲げてくるっ",[["影山さん","i","CecQAINBb7y"]]],
 ["d10",3,"低いランジで弾んで、起きる","zsu",2,"g","両手をついた低いランジで小さく弾み、その反動でお尻を上げる。","しずんで、しずんで、ポン",[["影山さん","i","CbowiVwFUwK"]]],
 ["d11",3,"低いランジで、胸を開く、丸める","mkw",2,"g","片手を地面に、もう片手は頭の後ろに。胸を開いてから、みぞおちで丸まる。","開いて、丸めて",[["影山さん","i","CcY7XJABOyE"]]],
@@ -202,6 +250,7 @@ const D=[
 ["e8",4,"左右の伸脚","nk",1,"g","足を大きく開き、片ひざを曲げて体重を移す。左右交互に。慣れたら深くしずむ。","低いまま、右へ、左へ",[["JFA","y","GADzpRPbhX0",448,481],["深い形（英語）","y","iPZNB5GsOnM",1,14.8]]],
 ["e9",4,"伸脚で、腕を大きく回す","nma",2,"g","左右の伸脚をしながら、両腕を横向きの8の字に大きく回す。","手で大きな8の字をかこう",[["ファントレ倶楽部","y","MuuvkL_dG5U",8,54.5]]],
 ["j1",4,"しゃがんだまま、ひざを内へたおす","kf",2,"g","深くしゃがんだまま、片ひざを内へたおして床に近づける。左右交互に。","しゃがんだまま、ひざをパタン",[["JSPO-AT・S&amp;Cコーチ","y","xmjpjXwPB1M",3,32]]],
+["k4",4,"しゃがんで、つま先立ちまで伸び上がる","fsz",1,"g","足の裏の3点（かかと、親指のつけ根、小指のつけ根）に乗ったまま、しゃがむ。立ち上がる勢いのまま、つま先立ちまで伸びる。","しゃがんで、空まで伸びる",[["E3 Rehab（英語）","y","kqW8_rD_T3A",0,13.2]]],
 ["e4",4,"しゃがんで、ひじで開いてゆれる","knf",1,"g","しゃがんで両手を地面に。ひじでひざを外へ押しながら、体重を左右に移す。","ひじでグイッ、右へ、左へ",[["影山さん","i","Cc30xtaFib-"]]],
 ["e5",4,"しゃがんで、つっぱり","amk",1,"g","しゃがんだまま、左右の手を交互に前へ突き出す。ひじで円をかくように。","どすこい、つっぱり",[["影山さん","i","CdMYoZqBdLV"]]],
 ["e10",4,"深い伸脚から、ランジへ","nus",2,"g","深い伸脚から体をひねってランジへ。低いまま、反対側へ続ける。","低いまま、向きを変える",[["影山さん","i","CcOoWTDBX1p"]]],
@@ -257,6 +306,12 @@ const D=[
 ["h47",5,"スケーター","skw",1,"g","横へ大きく踏み出し、踏み出した足にしっかり乗る。つま先とひざの向きをそろえる。左右交互に。","スケート選手になろう",[["MUSTER","y","quv8_jp2Lx4",0,13.2]]],
 ["h48",5,"かかと⇔つま先で、ゆれる","f",1,"g","つま先立ちから、かかと立ちへ。その場で前後にゆれる。","ゆりいすみたいに、前、後ろ",[["League of Xtraordinary（英語）","y","U8O09QvoGJA",0,11.6]]],
 ["h49",5,"ふくらはぎを、動かしながら伸ばす","f",1,"g","壁やいすに手をつき、片足を後ろへ引いて、かかとを床へ押す。戻して、くり返す。","かかとで、地面をギュッ",[["Core Physio（英語）","y","fkyMDMGFC88",0,20.6,1]]],
+["k5",5,"くるぶしを寄せて、かかとを上げる","f",1,"g","内くるぶしの下に小さなボールをはさみ、落とさないように、かかとをゆっくり上げて、下ろす。ボールがなければ、くるぶしどうしを寄せたまま。すねの内側に力が入る。","ボールを落とさないで、背のび",[["Michael Zweifel（英語）","y","p65oHHV-MQE",0,12.4]]],
+["k6",5,"片足で立って、時計の数字にタッチ","sfk",1,"g","大きな時計の真ん中に片足で立つ。浮いた足を前、横、斜め後ろの数字へのばしては、真ん中へ戻す。軸足のひざは軽く曲げる。左右とも。","12時にタッチ、3時にタッチ",[["Adam Lloyd（英語）","y","AKfw8Zr72Ho",0,29,1]]],
+["k10",5,"両足で弾む","f",1,"g","両足をそろえ、足首で小さく弾む。1本の線をはさんで、前後、左右、腰をひねりながら、の順。","地面が熱いぞ、ポンポンポン",[["前後","y","LEzznDXXgyU",0,9],["左右","y","UXsEgDMAZ5o",0,8],["ひねる","y","_8N1VFMwu6g",3,15,1]],0,"Alex Bunt、PRO+ Sports Medicine Education、Erik Rokisky（英語）"],
+["k12",5,"バンザイから、ストンと止まる","fsk",1,"g","バンザイで背のびして、一気に腰を落とす。両足でピタッと止まり、1秒そのまま。","ストン、ピタッ、シーン",[["PLT4M（英語）","y","x1nBhDLUUi0",37,47.5]]],
+["k13",5,"横へとんで、片足で止まる","snk",1,"g","片足で立ち、横へとんで、反対の足で着地する。ふらつきが止まってから、反対へとぶ。","忍者みたいに、音なしで",[["E3 Rehab（英語）","y","1WGyNm-xexo",0,10]]],
+["k14",5,"片足でとんで、同じ足で止まる","fsk",1,"g","片足で線をとびこえて、同じ足で止まる。前、横、ひねりながら、の順。はじめは小さくとぶ。","着地したら、木になろう",[["RAWR Strength（英語）","y","_TQ1_LN63Ew",38,57]]],
 ["f4",5,"台に手をついて、骨盤を開く（ヒップエアプレーン）","sk",3,"g","片足立ちで体を前へたおし、台に手をつく。浮かせた側の骨盤を開いて、閉じる。","おへそを横へ、下へ",[["立命館大ラグビー部S&amp;C","y","F7JqCC9beGo",4,35]]],
 ["f1",5,"でんでん太鼓","ma",1,"g","足を肩幅に開いてひざをゆるめる。力を抜いた腕が体に巻きつくように、左右へ回す。","でんでん太鼓になろう",[["影山さん","i","CPVgxRSB-Lh"]]],
 ["f2",5,"足を開いて、上半身を回す","unw",1,"g","足を大きく開き、ひざを伸ばしたまま、上半身を右の足から左の足へ回す。","手で地面に、大きな虹をかこう",[["影山さん","i","Cdjk2dsBEBH"]]],
@@ -284,28 +339,58 @@ const D=[
 ["g19",6,"しゃくとり虫","uaw",1,"g","手だけで腕立ての形まで進み、次に足だけで手に近づく。","手だけ、足だけ",[["WATANABE AJ","y","isLLrahX7aw",0,19.6]]],
 ["g20",6,"ワニ歩き","kaw",1,"g","体を低くして、手と反対の足を同時に前へ出して進む。","おなかを地面すれすれに",[["悟空アスリーツ","y","WRc7IVzS45s",46,68]]],
 ["g21",6,"スパイダーウォーク","znk",1,"g","腕立ての姿勢から、片足を手の外側へ大きく踏み出し、しずみながら進む。","手の横に、足を着地",[["ダイアモンドBBS","y","mumY6iEi0IA",26,56]]],
-["g22",6,"ハードルをまたぐ・くぐる","kn",1,"g","並べたハードルを横向きでまたぎ、次の台はくぐる。ハードルを使う。","またいで、くぐって",[["MiamiTrack（英語）","y","98mUnqAkmV8",0,13.6],["Sprint &amp; Conditioning","y","qHUdr41Thvw",133,200]]]
+["g22",6,"ハードルをまたぐ・くぐる","kn",1,"g","並べたハードルを横向きでまたぎ、次の台はくぐる。ハードルを使う。","またいで、くぐって",[["MiamiTrack（英語）","y","98mUnqAkmV8",0,13.6],["Sprint &amp; Conditioning","y","qHUdr41Thvw",133,200]]],
+["k1",6,"横向きスキップ、腕を開いて閉じる","ank",1,"g","横向きに進みながらスキップする。腕は横から頭の上へ開き、体の前で閉じる。反対向きでも進む。","横向きで、お星さま、ギュッ",[["Track Star USA（英語）","y","8MLNgiDlwhQ",2.5,20]]],
+["k2",6,"横ステップ、腕を大きく上げる","ank",1,"g","横ステップで進みながら、両腕を横から頭の上へ上げて、下ろす。反対向きでも進む。","横へ進む、ジャンピングジャック",[["ASSA Sport Speed Academy（英語）","y","r9bKXMcoI7A",14.5,37]]],
+["k3",6,"2人でかがみの横ステップ","ns",1,"g","2人で向かい合う。1人が左右へ動き、もう1人はかがみになってついていく。15秒で交代。","かがみに、映っているみたいに",[["N1 Motion（英語）","y","XPWv2pEnrpY",10.5,20]]],
+["k9",6,"3歩でヒップロック","skw",1,"g","3歩進むごとに、片足で伸び上がって止まる。上げた足のほうの腰（骨盤）を、軸足のほうより少し高くする。","上げた足の腰を、空へ引っぱろう",[["강정환（韓国語）","y","68NOH4G66Z0",6.5,17.3,1]]],
+["k11",6,"高いスキップ","fzs",1,"g","スキップを、前よりも上へ高く弾む。上がったところで、ふわっと浮く。","月の上で、スキップ",[["Travis Goyeneche（英語）","y","bvh2a0s-j_M",13.3,18.2]]]
 ];
+const FW=[{"k":"A","n":"足から上へ","day":"走る日","why":"地面を押した力が、足首、股関節、背中、腕の順に上がっていく並びです。","s":[["温める","前、横、ひねりの3方向へ、軽く動きます。",[["x1","20mずつ、2往復",80,"f",0],["k1","左右20mずつ",80,"s",0],["g17","左右20mずつ",80,"sh",1]]],["足もとを整える","足の裏、足首、ひざ、股関節の順に起こします。",[["g16","10mずつ",60,"f",1],["k5","10回",60,"fs",1],["k4","8回",60,"f",0],["k6","左右3周ずつ",120,"fsh",0],["g3","左右20秒ずつ",60,"",1,{"n":"止まって、もも前を伸ばす","how":"動画の形で、いちばん伸びる所まで行って20秒止まる。反動はつけない。"}]]],["その場で大きく","股関節の大きな動きから、背中のひねりへつなげます。",[["e7","左右5回ずつ",80,"s",0],["e6","左右5回ずつ",70,"h",0],["h33","左右10回ずつ",70,"s",1,{"how":"2人組で肩を持ち合い、片脚を体の前で、内と外へ大きく振る。慣れたら、支えなしで。"}],["h26","左右6回ずつ",70,"h",1],["d5","左右5回ずつ",100,"fh",1]]],["進みながらつなげる","足から手の先までを、1つの動きにします。",[["g7","前回し、後ろ回し、15mずつ",90,"sh",0],["g11","15m",90,"fs",1],["g12","15m",90,"fh",0],["k9","20mを2本",90,"fs",0]]],["弾む","地面の跳ね返りをもらいます。",[["k10","3方向を10回ずつ、2周",120,"fsh",0],["x2","両足、けんけん、ギャロップ、走るを1本ずつ",150,"f",0]]],["走る","弾んだ感じのまま、走って終わります。",[["x3","30mを3本",180,"r",0]]]]},{"k":"B","n":"真ん中から手足へ","day":"ハードル・投げる日","why":"背骨と骨盤のひねりが、肩と股関節を通って、腕と脚の先へ広がっていく並びです。","s":[["温める","腕と脚をちがうリズムで動かして、体と頭を起こします。",[["g15","20mを2本",80,"f",0],["k2","左右20mずつ",80,"s",0],["g17","左右20mずつ",80,"sh",1]]],["背骨と骨盤を整える","背骨を前後、左右、ひねりの順に動かしてから、骨盤へ。",[["h17","8回",50,"f",0],["h20","左右6回ずつ",50,"s",0],["h24","左右8回ずつ",50,"h",0],["h28","左右8回ずつ",60,"fh",0],["h31","左右6回ずつ",80,"h",1],["h41","左右20秒ずつ",70,"",1,{"n":"止まって、お尻を伸ばす","how":"片足で立ち、足首を反対のひざに乗せる。お尻を後ろへ引いて腰を落とし、20秒止まる。ふらつく子は、2人組で手を持ち合う。"}]]],["手足を大きく","真ん中の動きを、腕と脚の先まで広げます。",[["h14","10回",60,"sh",1],["e9","左右5回ずつ",80,"s",1],["h32","左右10回ずつ",70,"f",1,{"how":"正面を向いたまま、片脚を前後へ大きく振る。ふらつく子は、2人組で肩を持ち合う。"}],["k7","左右3周ずつ",180,"fsh",0]]],["進みながらつなげる","骨盤を回しながら、前へ進みます。",[["i1","15m",55,"sh",0],["i2","15m",55,"sh",0],["g9","15m",60,"s",1],["g19","10m",80,"f",0,{"alt":"地面がぬれている日は「すくい歩き」に替える。"}],["g6","15m",70,"f",0],["g12","15m",100,"fh",1]]],["弾む","ひねる、横、上の順に弾みます。",[["k10","10回を2セット",60,"h",0,{"n":"ひねりながら、両足で弾む","how":"両足をそろえ、足首で小さく弾みながら、腰から下を左右へひねる。胸は前に向けておく。","k":2}],["k1","左右20mずつ",75,"s",0],["k11","20mを2本",75,"f",0]]],["走る","弾んだ感じのまま、走って終わります。",[["x3","30mを3本",180,"r",0]]]]},{"k":"C","n":"片足に乗せる","day":"跳ぶ日・切り返す日","why":"片足で立つ、乗りかえる、とんで止まる、の順に難しくしていく並びです。","s":[["温める","相手を見て動いて、体と目を起こします。",[["k3","15秒ずつ、4回",90,"s",0],["g14","前回し、後ろ回し、20mずつ",75,"f",0],["g17","左右20mずつ",75,"sh",1]]],["片足で立つ","片足の上に、骨盤と上半身をのせます。",[["h48","10往復",40,"f",1],["f3","左右8回ずつ",70,"s",1],["h37","左右6回ずつ",70,"sh",1],["h39","左右8回ずつ",40,"h",0],["h40","左右8回ずつ",40,"h",0],["h45","左右8回ずつ",50,"f",1],["h49","左右20秒ずつ",50,"",1,{"n":"止まって、ふくらはぎを伸ばす","how":"片足を後ろへ引き、かかとを地面へ押したまま20秒止まる。壁がなければ、2人組で手のひらを押し合う。"}]]],["乗りかえる","右足から左足へ、体重を運びます。",[["h42","左右8回ずつ",70,"s",0],["h43","左右6回ずつ",70,"fs",1],["d13","左右5回ずつ",80,"sh",1],["h23","左右6回ずつ",70,"h",0],["k8","左右6回ずつ",100,"f",0]]],["進みながらつなげる","1歩ごとに、片足で止まれる形を通ります。",[["g1","15m",70,"f",0],["g7","前回し、後ろ回し、15mずつ",80,"sh",0],["g4","15m",90,"f",1],["g20","10m",80,"sh",0,{"alt":"地面がぬれている日は「すねを抱えて歩く」に替える。"}],["k9","20mを2本",100,"fs",0]]],["とんで止まる","両足で止まってから、片足で止まります。",[["k12","5回",45,"f",0],["k13","左右5回ずつ",60,"s",0],["k14","3方向を、左右3回ずつ",105,"fsh",0]]],["遊んで終わる","走る、止まる、切り返すを、まとめて使います。",[["x4","30秒を4回",180,"r",0]]]]}];
+const X={"x1":["ジョグと、後ろ向きジョグ","話せるくらいの速さで進み、後ろ向きで戻る。間をあけて、ときどき後ろを見る。","行きは前、帰りは後ろ"],"x2":["いつものコーン","コーンの列を、両足、けんけん、ギャロップ、走る、の順に進む。コーンの間は、弾んで進める広さにする。","最後まで、弾んだまま走ろう"],"x3":["流し","1本ごとに少しずつ速くする。歩いて戻り、息が整ってから次へ。","弾んだまま、スーッと速く"],"x4":["鬼ごっこ","コーンで四角を作り、30秒だけ逃げる。あいだは歩く。人数が多いときは、四角を2つに分ける。高校生と大人は、流し3本でもよい。","止まって、切り返して、逃げきろう"]};
 window.VIDEO=Object.fromEntries(D.map(d=>[d[0],d[8]]));
-const SET={A:['b1','b3','c3','h23','d1','e6','h33','g7'],T:["h1","h2","h3","h4","h5","h6","h7","h8","h9","h10","h11","h12","h13","h14","h15","h16","h17","h18","h19","h20","h21","h22","h23","h24","h25","h26","h27","h28","h29","h30","h31","h32","h33","h34","h35","h36","h37","h38","h39","h40","h41","h42","h43","h44","h45","h46","h47","h48","h49","f4","f1","f2","f3","g1","g2","g3","g4","g5","g6","g7","g8","i1","i2","g9","g10","g11","g12","g13","g14","g15","g16","g17","g22","d4","d5","d12","d13","e1","e5","e6","e7","e8","e9","e13"]};
+const SET={A:['b1','b3','c3','h23','d1','e6','h33','g7'],T:["h1","h2","h3","h4","h5","h6","h7","h8","h9","h10","h11","h12","h13","h14","h15","h16","h17","h18","h19","h20","h21","h22","h23","h24","h25","h26","h27","h28","h29","h30","h31","h32","h33","h34","h35","h36","h37","h38","h39","h40","h41","h42","h43","h44","h45","h46","h47","h48","h49","k5","k6","k10","k12","k13","k14","f4","f1","f2","f3","g1","g2","g3","g4","g5","g6","g7","g8","i1","i2","g9","g10","g11","g12","g13","g14","g15","g16","g17","g22","k1","k2","k3","k9","k11","d4","d5","d12","d13","e1","e5","e6","e7","e8","e9","e13","k4","k7","k8"]};
 const FL=[["JFA ムーブメントプレパレーション","https://www.youtube.com/watch?v=GADzpRPbhX0","約9分・11種目。日本サッカー協会"],["MUSTER ダイナミックストレッチ","https://www.youtube.com/channel/UC_BUXcd8sJ1fzBG2h6VZ_MQ","1種目20秒ほど。立ってできるものが多い"],["影山さん 総集編 股関節ストレッチ①","https://www.instagram.com/reel/CdWuYYzF_J2/","約1分半。元の投稿と同じ人の、股関節の流れ"],["FIFA 若い選手向け Dynamic Mobility","https://www.fifatrainingcentre.com/en/practice/training-perspectives/athleticism-for-young-players/athleticism-for-young-players-dynamic-mobility.php","13種目・英語"],["富山県 ダイナミックストレッチ特集","https://www.sportsnet.pref.toyama.jp/member/sougou/contents/qa/katore_k/n/no60.pdf","PDF・30種目。肩から股関節まで写真つき"]];
 const $=i=>document.getElementById(i),KEY='ugoki-seiru-v2';
-let S={g:'',o:'',part:'',age:'',pl:'',q:'',p:[]};
-const load=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}if(d&&d.p)Object.assign(S,d);if(!Array.isArray(S.p))S.p=[];if(!['','A','T','P'].includes(S.o))S.o='';for(const k of ['part','age','pl','q'])$(k).value=S[k]||'';draw()};
+let S={m:'f',f:'A',sh:0,g:'',o:'',part:'',age:'',pl:'',q:'',p:[]};
+const load=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}if(d&&d.p)Object.assign(S,d);if(!Array.isArray(S.p))S.p=[];if(!['','A','T','P'].includes(S.o))S.o='';const hs=location.hash.slice(1);if(hs&&'ABC'.includes(hs)){S.m='f';S.f=hs}else if(hs==='all')S.m='d';if(!S.f||!'ABC'.includes(S.f))S.f='A';for(const k of ['part','age','pl','q'])$(k).value=S[k]||'';draw()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 $('part').innerHTML='<option value="">全部</option>'+Object.entries(PT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('st').innerHTML=G.map((g,i)=>`<button style="--i:${i}" data-g="${i}" aria-pressed="false" aria-label="${g[1]} ${D.filter(d=>d[1]===i).length}種目"><b>${D.filter(d=>d[1]===i).length}</b><span>${g[0]}</span></button>`).join('');
 $('fl').innerHTML=FL.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener"><b>${f[0]}</b><span>${f[2]}</span></a></li>`).join('');
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 const url=m=>m[1]==='i'?'https://www.instagram.com/reel/'+m[2]+'/':'https://www.youtube.com/watch?v='+m[2]+(m[3]>2?'&t='+Math.floor(m[3])+'s':'');
-const src=d=>'<span>動画</span>'+(d[8].length>1?d[8].map((m,i)=>`<button data-k="${i}" aria-pressed="${!i}">${m[0]}</button>`).join(''):`<a href="${url(d[8][0])}" target="_blank" rel="noopener">${d[8][0][0]}</a>`);
+const src=(d,k=0)=>'<span>動画</span>'+(d[8].length>1?d[8].map((m,i)=>`<button data-k="${i}" aria-pressed="${i===k}">${m[0]}</button>`).join('')+(d[10]?`<span>${d[10]}</span>`:''):`<a href="${url(d[8][0])}" target="_blank" rel="noopener">${d[8][0][0]}</a>`);
 const item=d=>`<article class="it" id="${d[0]}"><div class="vd" data-v="${d[0]}"></div><div class="h"><h3>${d[2]}</h3><button class="star" data-s="${d[0]}" aria-pressed="${S.p.includes(d[0])}" aria-label="${d[2]}に★をつける">${star}</button></div><p class="me"><b>${AG[d[4]]}</b><b>${d[5]==='g'?'マットなし':'マット・芝生'}</b><span>${[...d[3]].map(k=>PT[k]).join('、')}</span></p>${d[9]?'<p class="wn">腰が痛い子はやらない</p>':''}<p>${d[6]}</p><p class="say">「${d[7]}」</p><p class="lk">${src(d)}</p></article>`;
 const hit=d=>(S.g===''||d[1]==S.g)&&(!S.o||(S.o==='P'?S.p.includes(d[0]):SET[S.o].includes(d[0])))&&(!S.part||d[3].includes(S.part))&&(!S.age||d[4]<=+S.age)&&(!S.pl||d[5]===S.pl)&&(!S.q||(d[2]+d[6]+d[7]+[...d[3]].map(k=>PT[k]).join()).includes(S.q.trim()));
 function bar(){const n=S.p.length;$('pk').hidden=!n;$('pn').textContent='★ '+n+'種目';$('ta').hidden=true;$('ch').querySelector('[data-o=P]').textContent='★だけ'+(n?' '+n:'')}
-function draw(){const L=D.filter(hit);$('n').textContent=L.length;const any=S.g!==''||S.o||S.part||S.age||S.pl||S.q;$('cnt').hidden=!any;
+const PL={f:['前後','p1'],s:['左右','p2'],h:['ひねり','p3']},NO='①②③④⑤⑥',TG=['','コンディショニング','ダイナミックストレッチ','運動連鎖','',''];
+const ms=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0'),mn=t=>(t>=60?Math.floor(t/60)+'分':'')+(t%60?t%60+'秒':'');
+const plan=()=>{const w=FW.find(x=>x.k===S.f);let no=0,t=0;const z={f:0,s:0,h:0,o:0,r:0};const c=w.s.map(([n,p,it],i)=>{const a=t,x=it.filter(r=>!S.sh||!r[4]).map(r=>{const o=r[5]||{},d=D.find(d=>d[0]===r[0]),e=X[r[0]];t+=r[2];if(!r[3])z.o+=r[2];else if(r[3]==='r')z.r+=r[2];else for(const q of r[3])z[q]+=r[2]/r[3].length;return{no:++no,d,k:o.k||0,n:o.n||(d?d[2].replace(/（[^）]*）/g,''):e[0]),how:o.how||(d?d[6]:e[1]),say:d?d[7]:e[2],ds:r[1],t:r[2],pl:r[3],alt:o.alt}});return{i,n,p,a,b:t,x}});return{w,c,z,no,t}};
+const card=(r,F)=>`<article class="it${r.d?'':' nv'}" id="${F}${r.no}">${r.d?`<div class="vd" data-v="${r.d[0]}" data-k="${r.k}"></div>`:''}<h3><b>${r.no}</b>${r.n}</h3><p class="ds"><b>${r.ds}</b><span>${mn(r.t)}</span>${r.pl===''?'<i class="p0">止まって伸ばす</i>':r.pl==='r'?'':[...r.pl].map(q=>`<i class="${PL[q][1]}">${PL[q][0]}</i>`).join('')}${r.d&&r.d[4]>1?`<i class="p0">${AG[r.d[4]]}</i>`:''}</p><p>${r.how}</p><p class="say">「${r.say}」</p>${r.alt?`<p class="al">${r.alt}</p>`:''}${r.d?`<p class="lk">${src(r.d,r.k)}</p>`:''}</article>`;
+function drawFlow(){const{w,c,z,no,t}=plan(),F=w.k,cnt=q=>w.s.reduce((a,s)=>a+s[2].filter(r=>!q||!r[4]).length,0);
+$('fz').innerHTML=`<div class="fo" id="ftop"><div><h2>${F} ${w.n}<small>${w.day}に。${no}種目、${Math.round(t/60)}分</small></h2></div><p>${w.why}</p><div class="sw" role="group" aria-label="長さ"><button data-s="0" aria-pressed="${!S.sh}">30分（${cnt(0)}種目）</button><button data-s="1" aria-pressed="${!!S.sh}">20分（${cnt(1)}種目）</button></div>${S.sh?'<p class="fine">小学生と、試合の日に。「中学生から」の種目と、止まって伸ばす種目を抜いています。</p>':''}
+<div><div class="pb">${[...'fsh'].map(q=>`<i class="${PL[q][1]}" style="flex:${z[q].toFixed(0)} 1 0">${PL[q][0]} ${Math.round(z[q]/60)}分</i>`).join('')}</div><p class="fine" style="margin-top:6px">前後は矢状面、左右は前額面、ひねりは水平面。${F==='C'?'鬼ごっこ':'流し'}の${z.r/60}分${z.o?'と、止まって伸ばす時間':''}は入れていません。2つ以上の面にまたがる種目は、時間を等分した目安です。</p></div></div>
+<div class="od">${c.map(s=>`<section><h3>${NO[s.i]} ${s.n}<span>${ms(s.a)}〜${ms(s.b)}</span></h3><ol>${s.x.map(r=>`<li><a href="#${F}${r.no}" data-j="${F}${r.no}"><b>${r.no}</b><span><em>${r.n}</em> <i>${r.ds}</i></span></a></li>`).join('')}</ol></section>`).join('')}</div>
+<div class="cp"><button class="cb" id="cf">順番をコピー</button><textarea hidden readonly aria-label="順番"></textarea></div>
+<p class="fine" style="margin-top:12px">うまくいかない子には、形を直す前に、歩幅、速さ、支え（肩を持ち合う）を変えてみてください。</p>
+${c.map(s=>`<section class="fs"><div class="fh"><h2>${NO[s.i]} ${s.n}<small>${ms(s.a)}〜${ms(s.b)}${TG[s.i]?'　'+TG[s.i]:''}</small></h2><button data-top>順番へ</button></div><p>${s.p}</p><div class="gr">${s.x.map(r=>card(r,F)).join('')}</div></section>`).join('')}`;
+}
+function mode(){const f=S.m==='f';$('fz').hidden=!f;$('sd').hidden=f;$('st').hidden=f;$('ab').hidden=!f;$('hp').textContent=f?'上から順にやるだけ。動画はその場で流れます。':'低い姿勢から順に並んでいます。段を押すと、その体勢だけになります。';for(const b of $('md').children)b.setAttribute('aria-pressed',b.dataset.m===S.m);for(const b of $('ab').children)b.setAttribute('aria-pressed',b.dataset.f===S.f);try{history.replaceState(null,'','#'+(f?S.f:'all'))}catch(e){}}
+function draw(){mode();if(S.m==='f'){$('list').innerHTML='';$('pk').hidden=true;drawFlow();window.videos.scan();return}$('fz').innerHTML='';const L=D.filter(hit);$('n').textContent=L.length;const any=S.g!==''||S.o||S.part||S.age||S.pl||S.q;$('cnt').hidden=!any;
 $('list').innerHTML=L.length?G.map((g,i)=>{const x=L.filter(d=>d[1]===i);return x.length?`<section class="sec"><h2>${g[1]}<small>${x.length}種目</small></h2><p>${g[2]}</p><div class="gr">${x.map(item).join('')}</div></section>`:''}).join(''):`<p class="no">${S.o==='P'&&!S.p.length?'まだ★がありません。使いたい種目の★を押すと、ここに集まります。':'この条件に合う種目はありません。条件を1つ外してみてください。'}</p>`;
 $('st').classList.toggle('on',S.g!=='');for(const b of $('st').children)b.setAttribute('aria-pressed',b.dataset.g==S.g&&S.g!=='');for(const b of $('ch').children)b.setAttribute('aria-pressed',b.dataset.o===S.o);bar();window.videos.scan()}
 const set=(k,v)=>{S[k]=v;save();draw()};
+$('ab').innerHTML=FW.map(w=>`<button data-f="${w.k}"><b>${w.k}</b><strong>${w.n}</strong><span>${w.day}</span></button>`).join('');
+$('md').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==S.m)set('m',b.dataset.m)});
+$('ab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set('f',b.dataset.f)});
+$('fz').addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
+if(b=q('.lk button')){for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);window.videos.pick(b.closest('.it').querySelector('.vd'),+b.dataset.k)}
+else if(b=q('[data-s]'))set('sh',+b.dataset.s);
+else if(b=q('[data-j]')){e.preventDefault();$(b.dataset.j).scrollIntoView({block:'start'})}
+else if(q('[data-top]'))$('ftop').scrollIntoView({block:'start'});
+else if(b=q('#cf')){const{w,c,t}=plan(),x=`${w.k} ${w.n}（${w.day}、${Math.round(t/60)}分）\n`+c.map(s=>`\n${NO[s.i]} ${s.n} ${ms(s.a)}〜${ms(s.b)}\n`+s.x.map(r=>`${r.no} ${r.n}　${r.ds}`).join('\n')+'\n').join('')+'\n動画 '+location.origin+location.pathname+'#'+w.k;try{await navigator.clipboard.writeText(x);b.textContent='コピーしました'}catch(_){const a=b.nextElementSibling;a.hidden=false;a.value=x;a.focus();a.select()}}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&'ABC'.includes(h)){S.m='f';S.f=h;save();draw()}else if(h==='all'){S.m='d';save();draw()}});
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set('g',S.g===b.dataset.g?'':b.dataset.g)});
 $('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set('o',S.o===b.dataset.o?'':b.dataset.o)});
 for(const k of ['part','age','pl'])$(k).addEventListener('change',e=>set(k,e.target.value));
